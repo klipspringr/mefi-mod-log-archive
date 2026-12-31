@@ -15,13 +15,6 @@ if [ -n "$(git status --porcelain)" ]; then
     exit 1
 fi
 
-# # fast-forward only
-# # git outputs progress stuff to stderr, so redirect to stdout and check exit code
-# if ! git pull --ff-only 2>&1; then
-#     echo "Failed to pull, exiting" >&2
-#     exit 1
-# fi
-
 "$HOME/.local/bin/uv" run --env-file="$HOME/.secrets/mefi" ./check.py
 
 if [ -n "$(git status --porcelain ../blog/content/posts)" ]; then

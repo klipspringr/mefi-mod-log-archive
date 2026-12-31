@@ -1,7 +1,7 @@
 <div class="byline">
     <div>
         🔗 <a href="{{ .RelPermalink }}" title="Permalink | Pacific Time">
-            {{ dateFormat "Jan 2 2006 3:04PM" .Params.Date }}
+            {{ dateFormat "Jan 2 2006 3:04PM" .Date }}
         </a>
     </div>
     {{ with index (.GetTerms "mods") 0 }}

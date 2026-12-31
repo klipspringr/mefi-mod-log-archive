@@ -12,6 +12,10 @@ subsite = 'subsites'
 [outputs]
 taxonomy = ['html']
 
+[security]
+# as of v0.162.0, HTML is blocked so we need to overwrite the default
+allowContent = ['! ^text/org$']
+
 [pagination]
 pagerSize = 100
 

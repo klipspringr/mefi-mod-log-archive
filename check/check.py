@@ -59,21 +59,21 @@ def fetch(url: str) -> str:
         response.raise_for_status()
         return response.text
     except RequestException as x:
-        # exit silently:
-        # - around 3:15 PST/PDT, when the site is flaky every day
-        # - on Cloudflare errors which are (probably) transient
-
+        # fail silently around 0315 PST/PDT, when Mefi is flaky every day
         server_time = datetime.now(ZoneInfo(MEFI_TIMEZONE)).time()
-        in_silent_window = time(3, 14) <= server_time <= time(3, 26)
-        is_cloudflare_error = (
+        if time(3, 14) <= server_time <= time(3, 26):
+            print("Failing silently, in known flaky window")
+            print(x)
+            sys.exit(0)
+
+        # fail silently on Cloudflare errors (520-530)
+        if (
             isinstance(x, HTTPError)
             and getattr(x, "response", None) is not None
             and 520 <= x.response.status_code <= 530
-        )
-
-        if in_silent_window or is_cloudflare_error:
+        ):
+            print("Failing silently, Cloudflare error")
             print(x)
-            print("Failing silently")
             sys.exit(0)
 
         raise
